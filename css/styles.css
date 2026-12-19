@@ -134,6 +134,37 @@ body {
     border: 1px solid var(--CORNFLOWER);
 }
 
+.card-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image img {
+    display: block;
+}
+
+.card:hover .card-caption {
+    opacity: 1;
+    transform: translateY(0%);
+}
+
+.card-caption {
+    position: absolute;
+    /* background-color: var(--IRIS); */
+    background-color: color-mix(in srgb, var(--IRIS) 75%, transparent);
+    color: var(--WHITE);
+    width: 100%;
+    height: 100%;
+    top: 0;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-caption p {
+    padding: 40px 32px;
+}
+
 .bg-dark,
 .btn {
     background-color: var(--NAVY);
@@ -232,6 +263,17 @@ nav-link:focus {
     color: var(--OCEAN);
 }
 
+.nav-link.active::after {
+    content: " ";
+    display: block;
+    height: 4px;
+    width: 100%;
+    border-radius: 2px;
+    background-color: var(--IRIS);
+    position: relative;
+    top: 15px;
+}
+
 .contacts {
     line-height: 1.5;
     color: var(--SLATE);
@@ -267,6 +309,34 @@ nav-link:focus {
 .hero-btn:hover {
     cursor: pointer;
     background-color: var(--OCEAN);
+}
+
+.modal {
+    background-color: rgba(0, 0, 0, 0.5);
+    position: absolute;
+    top: 0%;
+    width: 100%;
+    height: 600px;
+    display: flex;
+    /* align-items: center; */
+    justify-content: center;
+    padding-top: 80px;
+    /* z-index: -1; */
+    /* opacity: 0; */
+}
+
+.modal-content {
+    background-color: var(--WHITE);
+    width: 408px;
+    height: 584px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+}
+
+.is-hidden {
+    display: none;
+    /* visibility: hidden; */
 }
 
 .team-name {
